@@ -1,36 +1,37 @@
 class Solution {
-    public boolean isPossible(int size, int days, int[] weight) {
-        int n = weight.length;
-        int sum = 0;
+    private boolean isPossible(int[] weights, int days, int k) {
         int need = 1;
-        for(int i = 0;i<n;i++){
-            if(sum + weight[i] > size) {
-                sum = 0;
+        int sum = 0;
+        for(int w : weights){
+            sum+=w;
+            if(sum > k) {
+                sum = w;
                 need++;
             }
-            sum+=weight[i];
         }
+
         return need <= days;
     }
-
     public int shipWithinDays(int[] weights, int days) {
-        int left = 0;
-        int right = 0;
-
-        for(int w : weights){
-            right+=w;
-            left = Math.max(left, w);
+        int sum = 0;
+        int n = weights.length;
+        int max = Integer.MIN_VALUE;
+        for(int i = 0;i<n;i++){
+            sum+=weights[i];
+            max = Math.max(max, weights[i]);
         }
-
-        while(left < right) {
-            int mid = left + (right - left) / 2;
-            if(isPossible(mid, days, weights)) {
-                right = mid;
+        int left = max;
+        int right = sum;
+        int ans = 0;
+        while(left <= right){
+            int mid = left + (right - left)/2;
+            if(isPossible(weights, days, mid)) {
+                ans = mid;
+                right = mid - 1;
             } else {
-                left = mid+1;
+                left = mid + 1;
             }
         }
-
-        return left;
+        return ans;
     }
 }
