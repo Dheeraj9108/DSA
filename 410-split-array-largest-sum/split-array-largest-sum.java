@@ -1,37 +1,31 @@
 class Solution {
-    public boolean isPossible(int nums[], int target, int k){
-        int need = 0;
-        int sum = 0;
-        for(int num : nums){
-            sum+=num;
-            if(sum>target){
-                sum = num;
-                need++;
-            }
+    int n;
+    int dp[][];
+    private int solve(int[] pre, int k, int idx) {
+        if(k == 0) {
+            return pre[n-1] - (idx == 0 ? 0 :pre[idx-1]);
         }
-        need++;
-        return need <= k;
+
+        if(dp[idx][k] != -1) return dp[idx][k];
+
+        int min = Integer.MAX_VALUE;
+        for (int i = idx; i < n - k; i++) {
+            min = Math.min(min, Math.max(pre[i] - (idx == 0 ? 0 : pre[idx - 1]), solve(pre, k - 1, i + 1)));
+        }
+
+        return dp[idx][k] = min;
+        // return min;
     }
+
     public int splitArray(int[] nums, int k) {
-        int total = 0;
-        int max = 0;
-        for(int num : nums){
-            total+=num;
-            max = Math.max(max,num);
+        n = nums.length;
+        int pre[] = new int[n];
+        pre[0] = nums[0];
+        dp = new int[n+1][k+1];
+        for(int row[] : dp) Arrays.fill(row,-1);
+        for (int i = 1; i < n; i++) {
+            pre[i] = pre[i - 1] + nums[i];
         }
-        int left = max;
-        int right = total;
-        int ans = -1;
-        while(left <= right){
-            int mid = (left+right)/2;
-             
-            if(isPossible(nums,mid, k)){
-                ans = mid;
-                right = mid-1;
-            } else {
-                left = mid+1;
-            }
-        }
-        return ans;
+        return solve(pre, k - 1, 0);
     }
 }
