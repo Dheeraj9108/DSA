@@ -1,0 +1,11 @@
+class Solution {
+    public int flipLights(int n, int p) {
+        if(p==0) return 1;
+        if(n == 1) return 2;
+        if(n == 2 && p == 1) return 3;
+        if(n == 2 || p == 1) return 4;
+        if(p == 2) return 7;
+        if(p >= 3) return 8;
+        return 0;
+    }
+}
