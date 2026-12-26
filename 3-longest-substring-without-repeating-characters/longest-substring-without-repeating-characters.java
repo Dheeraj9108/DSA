@@ -4,13 +4,13 @@ class Solution {
         int j = 0;
         Set<Character> set = new HashSet<>();
         int ans = 0;
-        while(j<s.length()){
-            while(i< j && set.contains(s.charAt(j))){
+        while(j < s.length()){
+            while(set.contains(s.charAt(j))) {
                 set.remove(s.charAt(i));
                 i++;
             }
             set.add(s.charAt(j));
-            ans = Math.max(set.size(),ans);
+            ans = Math.max(ans,j-i+1);
             j++;
         }
         return ans;
